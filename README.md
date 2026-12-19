@@ -163,6 +163,16 @@ extension/           # Chrome Extension MV3
 
 자세한 설계는 [`docs/0-initial-plan.md`](docs/0-initial-plan.md) 참조.
 
+## 에이전트 실행 결과 검증
+
+브라우저에서 클릭을 실행한 뒤에도 목표 URL로 이동하지 않거나 기대한 문구가 나타나지 않을 수 있습니다. [평가기 테스트](tests/test_evaluator.py)는 실행 결과가 지정한 URL·텍스트 조건에 맞지 않을 때 실패로 판정하는지 확인합니다.
+
+[행동 실행 테스트](tests/test_actor_improvements.py)는 반복 행동을 감지해 경고하고, 반복이 계속되거나 실행 횟수 한도에 도달하면 마지막 페이지 상태를 반환하는지 확인합니다. 아래 두 파일은 모의 응답을 사용하므로 유료 모델 호출 없이 실행할 수 있습니다. 실제 웹 작업의 성공률과 자동 복구율은 별도 평가가 필요합니다.
+
+```sh
+uv run pytest -q tests/test_evaluator.py tests/test_actor_improvements.py
+```
+
 ## Observability
 
 LangGraph 노드 실행, LLM prompt/response, 상태 전이를 추적할 수 있습니다. 두 가지 옵션 중 선택하세요.
